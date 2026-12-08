@@ -145,7 +145,28 @@ Instale as dependências com `pip install -r requirements.txt` e rode, na raiz d
 
 Exemplo, a partir da raiz do repositório: `python scripts/01_partidas_liga/contar_partidas.py`. A pasta `scripts/exploracao/` guarda os scripts usados só para explorar os dados do Transfermarkt; eles não fazem parte da reprodução.
 
-As fontes brutas das etapas 2 e 3 ficam em pastas `fontes-*` ao lado do repositório, e os três arquivos de lesões de origem devem ser baixados do Drive para `data/raw/transfermarkt/`.
+### Fontes brutas
+
+As fontes não ficam no Git (são grandes). Cada etapa lê de uma pasta fora do repositório, ao lado dele:
+
+```
+pasta-qualquer/
+├── Ciencia-de-Dados/            este repositório
+├── fontes-copas-inglaterra/     etapa 2 (FA Cup e EFL Cup)
+│   ├── rsssf/                   páginas eng2016.html ... e eng2020-facup.txt
+│   └── 2018-19/, 2019-20/ ...   uma pasta por temporada, com facup.txt
+├── fontes-engsoccerdata/        etapa 2 (repositório engsoccerdata; usa data/facup.rda e data/leaguecup.rda)
+└── fontes-europa-franca/        etapa 3 (rsssf/ e wikipedia/)
+```
+
+| Fonte | Etapa | Como obter |
+|---|---|---|
+| `fontes-europa-franca/` | 3 | gerada pelos scripts `baixar_fontes_europa_franca.py` e `baixar_fontes_wikipedia.py` |
+| `fontes-engsoccerdata/` | 2 | repositório público engsoccerdata, baixado do GitHub |
+| `fontes-copas-inglaterra/` | 2 | páginas da RSSSF e arquivos do OpenFootball, baixados manualmente (não estão no repositório) |
+| `data/raw/transfermarkt/` | 4 | os três arquivos de lesões, baixados do Drive (ou do dataset público salimt/football-datasets) |
+
+As bases já geradas estão em `data/processed/`, então quem só quer usar os dados ou rodar o notebook não precisa de nenhuma dessas pastas.
 
 ## Estrutura do repositório
 
