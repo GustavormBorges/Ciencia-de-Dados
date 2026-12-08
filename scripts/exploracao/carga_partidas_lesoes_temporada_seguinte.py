@@ -4,7 +4,7 @@ from pathlib import Path
 
 base = Path(__file__).resolve().parents[2]
 
-arquivo_desempenho = base / "player_performances.txt"
+arquivo_desempenho = base / "data" / "raw" / "transfermarkt" / "player_performances.txt"
 arquivo_lesoes = base / "data" / "interim" / "lesoes_distribuidas.csv"
 arquivo_saida = base / "data" / "processed" / "relacao_carga_partidas_lesoes_temporada_seguinte.csv"
 

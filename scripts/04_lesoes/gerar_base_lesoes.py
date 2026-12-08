@@ -5,9 +5,11 @@ from datetime import datetime, date, timedelta
 
 base = Path(__file__).resolve().parents[2]
 
-arquivo_lesoes = base / "player_injuries_updated_20260929.csv"
-arquivo_desempenho = base / "player_performances.txt"
-arquivo_transferencias = base / "transfer_history.txt"
+pasta_raw = base / "data" / "raw" / "transfermarkt"
+
+arquivo_lesoes = pasta_raw / "player_injuries_updated_20260929.csv"
+arquivo_desempenho = pasta_raw / "player_performances.txt"
+arquivo_transferencias = pasta_raw / "transfer_history.txt"
 
 pasta_interim = base / "data" / "interim"
 

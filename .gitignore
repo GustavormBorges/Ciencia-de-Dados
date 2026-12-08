@@ -17,3 +17,6 @@ player_performances.txt
 transfer_history.txt
 # originais do Transfermarkt (grandes; ficam no Drive)
 data/raw/transfermarkt/
+
+# copias de seguranca criadas por gerar_base_lesoes.py a cada execucao
+data/interim/backup_*/

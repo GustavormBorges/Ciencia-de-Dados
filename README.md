@@ -30,7 +30,7 @@ O conjunto de dados reúne, para cada clube da Premier League e da Ligue 1 em ca
 
 As partidas somam três grupos de competições: a liga (Premier League ou Ligue 1), as copas nacionais (FA Cup e EFL Cup na Inglaterra; Coupe de France, Coupe de la Ligue e Trophée des Champions na França) e as competições da UEFA (Champions League, Europa League e Conference League, incluindo qualificatórias). No total são 17.961 participações de clubes em partidas. Não entram a Supercopa da UEFA, a Community Shield e o Mundial de Clubes.
 
-As lesões vêm do Transfermarkt. Cada lesão tem data de início e fim e, quando o jogador trocou de clube durante o afastamento, o período foi dividido entre os clubes. A base final tem 9.386 registros de lesão e 364.270 dias de ausência somados nas dez temporadas.
+As lesões vêm do Transfermarkt. Cada lesão tem data de início e fim e, quando o jogador trocou de clube durante o afastamento, o período foi dividido entre os clubes. Quando o afastamento atravessa a virada de temporada (1º de julho), o período também é dividido entre as duas temporadas. A base final tem 9.840 lesões contadas por clube e temporada (9.846 períodos, vindos de 9.359 lesões distintas) e 355.761 dias de ausência somados nas dez temporadas.
 
 ## Processo de coleta
 
@@ -64,8 +64,8 @@ Uma linha por clube e temporada (396 linhas). Exemplo: Manchester City em 2018/1
 | `partidas_europa` | Soma das três competições da UEFA | 10 |
 | `partidas_europa_qualificatorias` | Parte de `partidas_europa` disputada em qualificatórias | 0 |
 | `total_partidas` | Liga + copas nacionais + competições europeias | 60 |
-| `quantidade_lesoes` | Quantidade de lesões de jogadores do clube na temporada | 59 |
-| `dias_ausencia` | Soma dos dias de afastamento dessas lesões | 1600 |
+| `quantidade_lesoes` | Quantidade de lesões de jogadores do clube na temporada | 63 |
+| `dias_ausencia` | Soma dos dias de afastamento dessas lesões | 1638 |
 
 O arquivo `partidas_todas_competicoes.csv` tem as mesmas colunas, menos as duas de lesões.
 
@@ -77,9 +77,10 @@ Uma linha por período de lesão associado a um clube das duas ligas. Exemplo: u
 |---|---|---|
 | `from_date` | Data de início da lesão | 2019-10-18 |
 | `end_date` | Data de fim da lesão | 2019-12-12 |
-| `id_lesao` | Identificador da lesão; se ela foi dividida entre dois clubes, o número se repete | 1573 |
+| `id_lesao` | Identificador da lesão; se ela foi dividida entre clubes ou entre temporadas, o número se repete | 1573 |
 | `player_id` | Identificador do jogador no Transfermarkt | 1667 |
-| `season_name` | Temporada da lesão, no formato do Transfermarkt | 19/20 |
+| `season_name` | Temporada do período, definida pela data (virada em 1º de julho), no formato do Transfermarkt | 19/20 |
+| `season_name_original` | Temporada da lesão como veio da fonte, antes da divisão por temporada | 19/20 |
 | `injury_reason` | Motivo da lesão, como informado pela fonte (em inglês) | surgery |
 | `from_date_clube` | Início do período da lesão atribuído ao clube | 2019-10-18 |
 | `end_date_clube` | Fim do período da lesão atribuído ao clube | 2019-12-12 |
@@ -92,6 +93,10 @@ Uma linha por período de lesão associado a um clube das duas ligas. Exemplo: u
 | `status_clube` | Situação da associação do período a um clube das ligas | Identificado |
 
 O dicionário de `partidas_por_clube.csv` e das demais bases está em [docs/](docs/).
+
+## Relatório final
+
+As perguntas, os gráficos, a regressão linear, o agrupamento e a conclusão estão em [relatorio-final.ipynb](relatorio-final.ipynb). Para rodar o notebook, use `pip install -r requirements.txt`.
 
 ## Documentação detalhada
 
@@ -109,15 +114,15 @@ O dicionário de `partidas_por_clube.csv` e das demais bases está em [docs/](do
 - A Ligue 1 2019/20 foi encerrada em março de 2020 pela covid-19: cada clube tem 27 ou 28 jogos de liga.
 - Europa League 2015/16 a 2019/20, qualificatórias e Coupe de la Ligue vêm de uma única fonte (RSSSF).
 - Supercopa da UEFA, Community Shield e Mundial de Clubes não foram incluídos.
-- As lesões dependem do registro do Transfermarkt. A associação inicial de clubes deixou 261 registros para revisão; eles foram reavaliados na etapa de integração, com o histórico de desempenho e de transferências: 258 foram resolvidos e 3 não foram atribuídos a nenhum clube.
+- As lesões dependem do registro do Transfermarkt. A associação inicial de clubes deixou 261 registros para revisão; eles foram reavaliados com o histórico de desempenho e de transferências. Na base atual, todos os períodos ficam ou em clubes das duas ligas (9.846) ou em clubes de fora delas (1.234); só 3 registros foram descartados por datas incompletas.
 
 ## Primeiras observações (preliminares)
 
 Estas observações são iniciais e não permitem uma conclusão: a base tem 396 linhas, cobre apenas duas ligas e mede a carga por clube, não por jogador.
 
-- Clubes com muitos jogos nem sempre ficam mais tempo com jogadores afastados: o Man City em 2022/23 disputou 60 partidas e somou 452 dias de ausência, enquanto o Brentford em 2023/24 disputou 42 e somou 2.856 dias.
-- A média de dias por lesão varia muito (cerca de 119 no Brentford em 2023/24 e 22 no Man City em 2022/23). Isso sugere que poucas lesões longas podem pesar mais nos dias de ausência do que o número de jogos, o que é uma hipótese a testar.
-- A contagem de lesões aumenta de forma acentuada de 2017/18 para 2018/19 em vários clubes, sem aumento de jogos (Arsenal de 35 para 59, Chelsea de 25 para 53, Liverpool de 30 para 60). É preciso verificar se houve mudança no registro do Transfermarkt.
+- Clubes com muitos jogos nem sempre ficam mais tempo com jogadores afastados: o Man City em 2022/23 disputou 60 partidas e somou 451 dias de ausência, enquanto o Brentford em 2023/24 disputou 42 e somou 2.192 dias.
+- A média de dias por lesão varia muito (cerca de 88 no Brentford em 2023/24 e 21 no Man City em 2022/23). Isso sugere que poucas lesões longas podem pesar mais nos dias de ausência do que o número de jogos, o que é uma hipótese a testar.
+- A contagem de lesões aumenta de forma acentuada de 2017/18 para 2018/19 em vários clubes, sem aumento de jogos (Arsenal de 38 para 60, Chelsea de 27 para 54, Liverpool de 33 para 65). Na Premier League a média por clube vai de 22,6 para 45,6 lesões; na Ligue 1 fica quase estável (13,9 para 14,6). É preciso verificar se houve mudança no registro do Transfermarkt.
 
 ## Próximos passos
 
@@ -153,6 +158,7 @@ Ciencia-de-Dados/
 │   └── processed/            bases geradas pelos scripts
 ├── scripts/                  scripts por etapa (01 a 05) e exploracao/
 ├── docs/                     documentação de cada etapa
+├── relatorio-final.ipynb     relatório final com perguntas, gráficos e conclusão
 ├── requirements.txt
 ├── README.md
 └── LICENSE

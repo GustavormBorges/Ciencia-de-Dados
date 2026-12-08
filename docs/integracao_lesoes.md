@@ -10,8 +10,11 @@ O processamento foi realizado pelo script `gerar_base_lesoes.py`, seguindo as et
 2. Filtragem das competições pelos códigos `GB1` (Premier League da Inglaterra) e `FR1` (Ligue 1 da França).
 3. Associação dos jogadores aos clubes de acordo com os registros de desempenho e histórico de transferências.
 4. Divisão dos períodos de lesão quando havia transferência de clube durante o afastamento.
-5. Separação dos períodos associados a clubes das ligas estudadas daqueles relacionados a clubes de outras competições.
-6. Identificação e separação dos registros com datas incompletas.
+5. Divisão dos períodos que atravessam a virada de temporada (1º de julho; a 2019/20 vai até 31/08/2020 e a 2020/21 começa em 01/09/2020). A temporada original da fonte fica na coluna `season_name_original`.
+6. Separação dos períodos associados a clubes das ligas estudadas daqueles relacionados a clubes de outras competições.
+7. Identificação e separação dos registros com datas incompletas.
+
+Partindo de 10.212 lesões com período válido, o script gera 11.080 períodos: 9.846 em clubes das ligas (9.359 lesões distintas) e 1.234 em clubes de fora delas. Os arquivos de origem ficam em `data/raw/transfermarkt/`.
 
 ## Tratamento das transferências
 
@@ -42,7 +45,7 @@ A integração foi realizada pelo script `integrar_bases.py`, utilizando os arqu
 
 Os registros de lesões foram agrupados por liga, temporada e clube. Para cada combinação, foram calculados:
 
-- **Quantidade de lesões:** número de registros distintos de lesões associados ao clube.
+- **Quantidade de lesões:** número de lesões distintas (`id_lesao`) associadas ao clube em cada temporada. Uma lesão dividida entre duas temporadas conta uma vez em cada uma.
 - **Dias de ausência:** soma dos dias de ausência dos jogadores associados ao clube.
 
 Essas informações foram combinadas com a quantidade de partidas disputadas por cada clube na respectiva temporada.
@@ -71,8 +74,8 @@ Os resultados obtidos foram:
 | Linhas na base integrada | 396 |
 | Combinações sem correspondência | 0 |
 | Combinações duplicadas | 0 |
-| Dias na base de lesões utilizada na integração | 364.270 |
-| Dias na base integrada | 364.270 |
+| Dias na base de lesões utilizada na integração | 355.761 |
+| Dias na base integrada | 355.761 |
 | Diferença entre os totais | 0 |
 | Linhas sem partidas válidas | 0 |
 | Valores negativos | 0 |
@@ -81,7 +84,7 @@ A validação demonstrou que os dias de ausência foram preservados durante a in
 
 ## Limitações do tratamento
 
-- **Temporadas:** os registros de lesões foram associados à temporada informada na fonte original. Períodos que atravessam a mudança de temporada ainda não foram redistribuídos entre as duas temporadas.
+- **Temporadas:** períodos que atravessam a virada de temporada são divididos entre as duas (485 períodos têm temporada diferente da original). `games_missed_total_lesao` continua sendo o valor da lesão inteira e não é dividido.
 - **Dias simultâneos:** os dias de ausência são somados individualmente por jogador. Portanto, quando dois jogadores ficam afastados simultaneamente por dez dias, são contabilizados vinte dias de ausência.
 - **Datas incompletas:** os três registros com datas inválidas foram separados e não participaram do cálculo dos dias de ausência.
 - **Partidas perdidas:** a quantidade de partidas perdidas informada na base original não foi distribuída entre clubes quando uma lesão atravessava uma transferência, pois não havia informação suficiente para atribuir essas partidas com precisão.
@@ -90,13 +93,13 @@ A validação demonstrou que os dias de ausência foram preservados durante a in
 
 | Arquivo | Finalidade |
 |---|---|
-| `gerar_base_lesoes.py` | Processamento e distribuição dos períodos de lesão |
+| `scripts/04_lesoes/gerar_base_lesoes.py` | Processamento e distribuição dos períodos de lesão |
 | `data/interim/lesoes_distribuidas.csv` | Períodos associados a clubes das ligas estudadas |
 | `data/interim/lesoes_fora_das_ligas.csv` | Períodos associados a clubes fora das ligas estudadas |
 | `data/interim/lesoes_datas_invalidas.csv` | Registros com datas incompletas |
-| `comparar_clubes.py` | Comparação das combinações entre as bases |
-| `integrar_bases.py` | Integração dos dados de partidas e lesões |
-| `validar_integracao.py` | Verificação da consistência da base integrada |
+| `scripts/05_integracao/comparar_clubes.py` | Comparação das combinações entre as bases |
+| `scripts/05_integracao/integrar_bases.py` | Integração dos dados de partidas e lesões |
+| `scripts/05_integracao/validar_integracao.py` | Verificação da consistência da base integrada |
 | `data/processed/base_integrada.csv` | Base final integrada |
 ## Como reproduzir o tratamento e a integração
 
@@ -169,4 +172,12 @@ O resultado será salvo em:
 python scripts/05_integracao/validar_integracao.py
 ```
 
+**7. Gerar a base final com todas as competições:**
+
+```bash
+python scripts/05_integracao/consolidar_base_completa.py
+```
+
 ## Resultado esperado
+
+Ao final, `data/processed/base_integrada_completa.csv` tem 396 linhas, 17.961 participações em partidas (`total_partidas`), 9.840 lesões e 355.761 dias de ausência. O script `gerar_base_lesoes.py` cria, a cada execução, uma pasta de cópia de segurança em `data/interim/backup_*/`; ela é ignorada pelo Git.

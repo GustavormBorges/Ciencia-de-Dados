@@ -40,21 +40,16 @@ Os registros pendentes foram separados para evitar atribuições sem evidências
 
 ## 4. Arquivos e scripts
 
-**Bases geradas:**
+**Bases geradas nas primeiras etapas de filtragem (versão histórica; hoje a base usada é `lesoes_distribuidas.csv`, gerada por `gerar_base_lesoes.py`):**
 - `data/interim/lesoes_filtradas.csv`: registros após os filtros aplicados.
 - `data/interim/lesoes_com_clube.csv`: base com associação inicial de clubes.
 - `data/interim/lesoes_pendentes.csv`: registros que necessitam de revisão.
 
 **Scripts desenvolvidos:**
-- `analisar_competicoes.py`
-- `analisar_ligas.py`
-- `analisar_tabelas.py`
-- `analise_lesoes.py`
-- `classificar_lesoes.py`
-- `gerar_base_lesoes.py`
-- `investigar_pendentes.py`
-- `motivos_lesoes.py`
-- `cruzar_jogadores.py`
+- `scripts/04_lesoes/gerar_base_lesoes.py` (gera `lesoes_distribuidas.csv`, `lesoes_fora_das_ligas.csv` e `lesoes_datas_invalidas.csv`)
+- `scripts/04_lesoes/validar_base_lesoes.py`
+- `scripts/04_lesoes/investigar_pendentes.py`
+- `scripts/exploracao/`: `analisar_competicoes.py`, `analisar_ligas.py`, `analisar_tabelas.py`, `analise_lesoes.py`, `classificar_lesoes.py`, `motivos_lesoes.py`, `cruzar_jogadores.py`
 
 ## 5. Continuidade do trabalho
 
