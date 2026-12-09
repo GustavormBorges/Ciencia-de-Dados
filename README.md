@@ -116,13 +116,13 @@ As perguntas, os gráficos, a regressão linear, o agrupamento e a conclusão es
 - Supercopa da UEFA, Community Shield e Mundial de Clubes não foram incluídos.
 - As lesões dependem do registro do Transfermarkt. A associação inicial de clubes deixou 261 registros para revisão; eles foram reavaliados com o histórico de desempenho e de transferências. Na base atual, todos os períodos ficam ou em clubes das duas ligas (9.846) ou em clubes de fora delas (1.234); só 3 registros foram descartados por datas incompletas.
 
-## Primeiras observações (preliminares)
+## Prias observações (preliminares)
 
 Estas observações são iniciais e não permitem uma conclusão: a base tem 396 linhas, cobre apenas duas ligas e mede a carga por clube, não por jogador.
 
 - Clubes com muitos jogos nem sempre ficam mais tempo com jogadores afastados: o Man City em 2022/23 disputou 60 partidas e somou 451 dias de ausência, enquanto o Brentford em 2023/24 disputou 42 e somou 2.192 dias.
 - A média de dias por lesão varia muito (cerca de 88 no Brentford em 2023/24 e 21 no Man City em 2022/23). Isso sugere que poucas lesões longas podem pesar mais nos dias de ausência do que o número de jogos, o que é uma hipótese a testar.
-- A contagem de lesões aumenta de forma acentuada de 2017/18 para 2018/19 em vários clubes, sem aumento de jogos (Arsenal de 38 para 60, Chelsea de 27 para 54, Liverpool de 33 para 65). Na Premier League a média por clube vai de 22,6 para 45,6 lesões; na Ligue 1 fica quase estável (13,9 para 14,6). É preciso verificar se houve mudança no registro do Transfermarkt.
+- A contagem de lesões aumenta de forma acentuada de 2017/18 para 2018/19 em vários clubes, sem aumento de jogos (Arsenal de 38 para 60, Chelsea de 27 para 54, Liverpool de 33 para 65). Na Premier League a média por clube vai de 22,6 para 45,6 lesões; na Ligue 1 fica quase estável (13,9 para 14,6). É preciso verificar se houve mudança no registro do Transfermarkt.meir
 
 ## Próximos passos
 
@@ -130,6 +130,41 @@ Estas observações são iniciais e não permitem uma conclusão: a base tem 396
 - Carga recente: partidas nas semanas anteriores a cada lesão.
 - Comparar dentro da mesma liga e temporada, usando taxas (lesões por 10 jogos e dias por lesão).
 - Controlar elenco, posição e gravidade da lesão.
+
+
+## Resultados do relatório final
+
+A pesquisa analisou 396 observações de clubes-temporada da Premier League e da Ligue 1, entre 2015/16 e 2024/25.
+
+As seis perguntas da análise permitiram identificar os seguintes resultados:
+
+| Análise | Principal resultado |
+|---|---|
+| Evolução dos registros | Na Premier League, a média de lesões por clube passou de 22,6 para 45,6 entre 2017/18 e 2018/19, sem aumento correspondente de partidas. |
+| Carga de jogos e lesões | Associação positiva moderada com a quantidade de lesões (r = 0,55; R² = 0,30) e fraca com os dias de afastamento (r = 0,21). |
+| Comparação entre ligas | Mediana de 27 lesões por clube-temporada na Premier League e 17 na Ligue 1. |
+| Competições europeias | Clubes participantes apresentaram maiores quantidades padronizadas de lesões em ambas as ligas. |
+| Temporada seguinte | Na regressão múltipla, o histórico de lesões apresentou coeficiente de aproximadamente 0,58, contra 0,13 para a carga de partidas. |
+| Perfis dos clubes | O K-means identificou três perfis exploratórios com diferentes combinações de partidas, lesões e dias de afastamento. |
+
+### Conclusão principal
+
+Os resultados indicam uma associação positiva moderada entre o número de partidas dos clubes e a frequência registrada de lesões. Entretanto, essa associação é mais fraca quando consideramos os dias de afastamento.
+
+Isso mostra que a quantidade de partidas, isoladamente, não explica todos os padrões identificados. O histórico dos clubes, as características dos atletas e a qualidade dos registros são aspectos relevantes para o aprofundamento da investigação.
+
+
+## Importância dos resultados
+
+A pesquisa evidencia a importância de analisar separadamente a frequência de lesões e os dias de afastamento dos atletas.
+
+Para a Ciência de Dados, o estudo também demonstra como o pré-processamento, a padronização das variáveis e a avaliação da qualidade das fontes influenciam a interpretação dos resultados.
+
+No contexto esportivo, os indicadores analisados podem contribuir para futuras pesquisas sobre planejamento de temporadas, disponibilidade dos atletas e gestão dos elencos.
+
+Essas aplicações ainda precisam ser investigadas e validadas antes de serem utilizadas como ferramentas de apoio à decisão.
+
+
 
 ## Como reproduzir
 
