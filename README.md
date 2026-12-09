@@ -116,6 +116,7 @@ As perguntas, os gráficos, a regressão linear, o agrupamento e a conclusão es
 - Supercopa da UEFA, Community Shield e Mundial de Clubes não foram incluídos.
 - As lesões dependem do registro do Transfermarkt. A associação inicial de clubes deixou 261 registros para revisão; eles foram reavaliados com o histórico de desempenho e de transferências. Na base atual, todos os períodos ficam ou em clubes das duas ligas (9.846) ou em clubes de fora delas (1.234); só 3 registros foram descartados por datas incompletas.
 
+
 ## Prias observações (preliminares)
 
 Estas observações são iniciais e não permitem uma conclusão: a base tem 396 linhas, cobre apenas duas ligas e mede a carga por clube, não por jogador.
