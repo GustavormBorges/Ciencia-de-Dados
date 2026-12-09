@@ -115,9 +115,11 @@ As perguntas, os gráficos, a regressão linear, o agrupamento e a conclusão es
 - Europa League 2015/16 a 2019/20, qualificatórias e Coupe de la Ligue vêm de uma única fonte (RSSSF).
 - Supercopa da UEFA, Community Shield e Mundial de Clubes não foram incluídos.
 - As lesões dependem do registro do Transfermarkt. A associação inicial de clubes deixou 261 registros para revisão; eles foram reavaliados com o histórico de desempenho e de transferências. Na base atual, todos os períodos ficam ou em clubes das duas ligas (9.846) ou em clubes de fora delas (1.234); só 3 registros foram descartados por datas incompletas.
+- Recorte por clube-temporada: Embora tenha sido considerada uma análise por posição e minutos jogados, seu desenvolvimento exigiria integrar e validar informações individuais de participação e lesões. Devido ao escopo e ao tempo disponível para o projeto, essa etapa não foi executada. A proposta foi mantida como possibilidade de aprofundamento futuro, sem comprometer as análises realizadas no nível dos clubes.
 
 
-## Prias observações (preliminares)
+
+## Primeiras observações (preliminares)
 
 Estas observações são iniciais e não permitem uma conclusão: a base tem 396 linhas, cobre apenas duas ligas e mede a carga por clube, não por jogador.
 
